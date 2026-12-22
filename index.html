@@ -1,28 +1,14 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DSA Practical</title>
-<meta name="claude:search" content="A simple page of seven Python data structure and algorithm practical programs: sorting, queue, deque and stack. Each program has a copy button.">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffffff;--ink:#17233a;--card:#fff;--line:#d5deeb;--link:#1d55b8;color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
-main{max-width:46rem;margin:auto;padding:2rem 1rem}
-h1{font-size:2.2rem;margin:0}h2{font-size:1.25rem;margin-top:2.5rem}
-a{color:var(--link)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.75rem}
-pre{overflow-x:auto;margin:.5rem 0 0;font:14px/1.5 ui-monospace,Consolas,monospace}
-button{font:inherit;font-size:.85rem;background:transparent;color:var(--link);border:1px solid var(--line);border-radius:4px;cursor:pointer}
-</style></head><body><main>
-<h1>DSA Practical</h1><nav><ol><li><a href="#p1">Bubble sort</a></li><li><a href="#p2">Merge sort</a></li><li><a href="#p3">Simple queue</a></li><li><a href="#p4">Sort employees by experience</a></li><li><a href="#p5">Deque</a></li><li><a href="#p6">Selection sort</a></li><li><a href="#p7">Stack</a></li></ol></nav>
-<section id="p1"><h2>1. Bubble sort</h2><div class="box"><button type="button">Copy code</button><pre><code>a = [5, 3, 8, 1, 2]
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>DSA Practical</title>
+<meta name="claude:search" content="Seven Python data structure and algorithm practical programs: sorting, queue, deque and stack. Each has a copy button, explanation, output and likely changes.">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+body{margin:0;background:#fff;color:#17233a;font:16px/1.6 system-ui,sans-serif}main{max-width:46rem;margin:auto;padding:2rem 1rem}
+h1{font-size:2.2rem;margin:0}h2{font-size:1.25rem;margin-top:2.5rem}a,button{color:#1d55b8}.box{border:1px solid #d5deeb;border-radius:6px;padding:.75rem}
+pre{overflow-x:auto;margin:.5rem 0;font:14px/1.5 ui-monospace,Consolas,monospace}button{font:inherit;font-size:.85rem;background:none;border:1px solid #d5deeb;border-radius:4px;cursor:pointer}</style></head><body><main><h1>DSA Practical</h1><nav><ol><li><a href="#p1">Bubble sort</a></li><li><a href="#p2">Merge sort</a></li><li><a href="#p3">Simple queue</a></li><li><a href="#p4">Sort employees by experience</a></li><li><a href="#p5">Deque</a></li><li><a href="#p6">Selection sort</a></li><li><a href="#p7">Stack</a></li></ol></nav><section id="p1"><h2>1. Bubble sort</h2><div class="box"><button type="button">Copy code</button><pre><code>a = [5, 3, 8, 1, 2]
 for i in range(len(a)):
     for j in range(len(a) - 1 - i):
         if a[j] &gt; a[j + 1]:
             a[j], a[j + 1] = a[j + 1], a[j]
-print(&quot;Sorted array:&quot;, a)</code></pre></div></section>
-<section id="p2"><h2>2. Merge sort</h2><div class="box"><button type="button">Copy code</button><pre><code>def merge_sort(a):
+print(&quot;Sorted array:&quot;, a)</code></pre></div><p><b>Explanation:</b> Bubble sort compares two neighbouring elements and swaps them if they are in the wrong order. After each pass, the largest remaining element reaches the end, so the inner loop uses <code>len(a)-1-i</code>. Time: O(n²).</p><p><b>Output:</b></p><pre><code>[1, 2, 3, 5, 8]</code></pre><p><b>If sir asks for a change:</b></p><ul><li>Sort in descending order: <code>if a[j] &lt; a[j + 1]:</code></li><li>Take input from the user: <code>a = list(map(int, input(&#x27;Enter numbers: &#x27;).split()))</code></li></ul></section><section id="p2"><h2>2. Merge sort</h2><div class="box"><button type="button">Copy code</button><pre><code>def merge_sort(a):
     if len(a) &lt;= 1:
         return a
     mid = len(a) // 2
@@ -30,8 +16,13 @@ print(&quot;Sorted array:&quot;, a)</code></pre></div></section>
     right = merge_sort(a[mid:])
     return sorted(left + right)
 a = [5, 2, 8, 1, 3]
-print(merge_sort(a))</code></pre></div></section>
-<section id="p3"><h2>3. Simple queue</h2><div class="box"><button type="button">Copy code</button><pre><code>queue = []
+print(merge_sort(a))</code></pre></div><p><b>Explanation:</b> Merge sort divides the list into halves until each has one element, then combines them in sorted order (divide and conquer). Time: O(n log n). <b>Note:</b> this code combines the halves using Python’s built-in <code>sorted()</code>, so sir may say the merge step is missing. Use the first change below in that case.</p><p><b>Output:</b></p><pre><code>[1, 2, 3, 5, 8]</code></pre><p><b>If sir asks for a change:</b></p><ul><li>Write the merge step yourself: replace the <code>return sorted(left + right)</code> line with: <pre><code>    result = []
+    while left and right:
+        if left[0] &lt;= right[0]:
+            result.append(left.pop(0))
+        else:
+            result.append(right.pop(0))
+    return result + left + right</code></pre></li><li>Descending order (after the change above): <code>if left[0] &gt;= right[0]:</code></li></ul></section><section id="p3"><h2>3. Simple queue</h2><div class="box"><button type="button">Copy code</button><pre><code>queue = []
 def enqueue(x):
     queue.append(x)
 def front():
@@ -51,8 +42,15 @@ enqueue(20)
 enqueue(30)
 front()
 rear()
-show()</code></pre></div></section>
-<section id="p4"><h2>4. Sort employees by experience</h2><div class="box"><button type="button">Copy code</button><pre><code>employees = [
+show()</code></pre></div><p><b>Explanation:</b> A queue follows FIFO (First In, First Out). <code>enqueue</code> adds at the rear, <code>queue[0]</code> is the front and <code>queue[-1]</code> is the rear.</p><p><b>Output:</b></p><pre><code>Front: 10
+Rear: 30
+Queue: [10, 20, 30]</code></pre><p><b>If sir asks for a change:</b></p><ul><li>Add dequeue (remove from front): <pre><code>def dequeue():
+    if queue:
+        print(&#x27;Removed:&#x27;, queue.pop(0))
+    else:
+        print(&#x27;Queue is empty&#x27;)
+dequeue()
+show()</code></pre></li></ul></section><section id="p4"><h2>4. Sort employees by experience</h2><div class="box"><button type="button">Copy code</button><pre><code>employees = [
     (&quot;krupa&quot;, 3),
     (&quot;Mahek&quot;, 5),
     (&quot;riya&quot;, 2),
@@ -66,8 +64,12 @@ for i in range(n):
             employees[j], employees[j+1] = employees[j+1], employees[j]
 print(&quot;Sorted Employees:&quot;)
 for emp in employees:
-    print(emp[0], emp[1], &quot;years&quot;)</code></pre></div></section>
-<section id="p5"><h2>5. Deque</h2><div class="box"><button type="button">Copy code</button><pre><code>from collections import deque
+    print(emp[0], emp[1], &quot;years&quot;)</code></pre></div><p><b>Explanation:</b> Each employee is a tuple of (name, experience). Bubble sort is applied on <code>[1]</code>, which is the experience. <code>[0]</code> is the name.</p><p><b>Output:</b></p><pre><code>Sorted Employees:
+riya 2 years
+krupa 3 years
+Mahek 5 years
+kumkum 7 years
+drashti 10 years</code></pre><p><b>If sir asks for a change:</b></p><ul><li>Most experienced first: <code>if employees[j][1] &lt; employees[j+1][1]:</code></li><li>Sort by name, ignoring capital letters: <code>if employees[j][0].lower() &gt; employees[j+1][0].lower():</code></li></ul></section><section id="p5"><h2>5. Deque</h2><div class="box"><button type="button">Copy code</button><pre><code>from collections import deque
 q = deque()
 def insert_front(x):
     q.appendleft(x)
@@ -88,16 +90,17 @@ show()
 delete_front()
 show()
 delete_rear()
-show()</code></pre></div></section>
-<section id="p6"><h2>6. Selection sort</h2><div class="box"><button type="button">Copy code</button><pre><code>a = [5, 2, 8, 1, 3]
+show()</code></pre></div><p><b>Explanation:</b> A deque (double-ended queue) allows adding and removing from both front and rear. <code>appendleft</code> and <code>popleft</code> work on the front; <code>append</code> and <code>pop</code> work on the rear.</p><p><b>Output:</b></p><pre><code>Deque: deque([10, 20, 30])
+Deque: deque([20, 30])
+Deque: deque([20])</code></pre><p><b>If sir asks for a change:</b></p><ul><li>Print it like a normal list: <code>print(&quot;Deque:&quot;, list(q))</code></li><li>Show a message when empty: add under the <code>if</code> block in both delete functions: <pre><code>    else:
+        print(&#x27;Deque is empty&#x27;)</code></pre></li></ul></section><section id="p6"><h2>6. Selection sort</h2><div class="box"><button type="button">Copy code</button><pre><code>a = [5, 2, 8, 1, 3]
 for i in range(len(a)):
     min_index = i
     for j in range(i + 1, len(a)):
         if a[j] &lt; a[min_index]:
             min_index = j
     a[i], a[min_index] = a[min_index], a[i]
-print(&quot;Sorted array:&quot;, a)</code></pre></div></section>
-<section id="p7"><h2>7. Stack</h2><div class="box"><button type="button">Copy code</button><pre><code>stack = []
+print(&quot;Sorted array:&quot;, a)</code></pre></div><p><b>Explanation:</b> Selection sort finds the smallest element in the unsorted part and swaps it into the first unsorted position. <code>min_index</code> stores where the smallest one is. Time: O(n²).</p><p><b>Output:</b></p><pre><code>[1, 2, 3, 5, 8]</code></pre><p><b>If sir asks for a change:</b></p><ul><li>Sort in descending order: <code>if a[j] &gt; a[min_index]:</code></li><li>Show each pass: add inside the outer loop, after the swap: <code>print(&quot;Pass&quot;, i + 1, a)</code></li></ul></section><section id="p7"><h2>7. Stack</h2><div class="box"><button type="button">Copy code</button><pre><code>stack = []
 def push(x):
     stack.append(x)
 def pop():
@@ -116,9 +119,11 @@ push(30)
 print(stack)
 peek()
 pop()
-print(stack)</code></pre></div></section>
-</main>
-<script>
+print(stack)</code></pre></div><p><b>Explanation:</b> A stack follows LIFO (Last In, First Out). <code>push</code> adds on the top, <code>pop</code> removes the top element and <code>peek</code> shows it without removing it.</p><p><b>Output:</b></p><pre><code>[10, 20, 30]
+Top element: 30
+[10, 20]</code></pre><p><b>If sir asks for a change:</b></p><ul><li>Print the removed element: replace <code>stack.pop()</code> with: <code>print(&quot;Popped:&quot;, stack.pop())</code></li><li>Check whether the stack is empty: <pre><code>def is_empty():
+    return len(stack) == 0
+print(is_empty())</code></pre></li></ul></section></main><script>
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
 const c=b.parentNode.querySelector('code');
 const fail=()=>{getSelection().selectAllChildren(c);b.textContent='Selected, now copy'};
